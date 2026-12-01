@@ -7,7 +7,7 @@ Life cycle costing for a defined asset or product system. Prepared for Hassan If
 | Interface | Use it for |
 |---|---|
 | [Excel workbook](dist/assets/CycleCost.xlsx) | Edit the example or paste approved result rows. Inspect the formula-driven annual schedule and one-way discount-rate sensitivity. |
-| Browser | Open `dist/index.html` from the extracted source tree. Choose Manual, openLCA or SimaPro, preview CSV mapping, edit cost lines, and export project JSON and the cash-flow audit files. The calculator processes input in the browser. |
+| Browser | Open the [private hosted calculator](https://cyclecost-studio-hassan.devotedbamboo.chatgpt.site) or `dist/index.html` from the extracted source tree. Enter costs directly or preview and map openLCA or SimaPro CSV result tables. Edit cost lines and export project JSON and cash-flow audit files. The calculator processes input in the browser. |
 | Python 3.10+ | Run reproducible calculations from JSON and map either UTF-8 CSV or a selected `.xlsx` worksheet. Install `requirements.txt` for XLSX mapping. |
 
 The model subtracts benefits from costs and discounts each scheduled event to year 0. It reports private or organizational financial costs and monetized environmental externalities separately, with an optional combined selection. A physical LCIA score requires a documented valuation factor in a compatible unit, currency and price year before it can enter the externality calculation.
