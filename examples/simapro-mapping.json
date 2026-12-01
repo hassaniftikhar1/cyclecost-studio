@@ -1,0 +1,14 @@
+{
+  "vendor": "SimaPro",
+  "delimiter": ";",
+  "decimal": ",",
+  "header_row": 1,
+  "last_row": 2,
+  "value_kind": "quantity",
+  "expected_unit": "kg CO2 eq",
+  "sign": "unsigned",
+  "id_prefix": "SP-CLIMATE",
+  "source_note": "Synthetic annual electricity result and illustrative 2026 EUR valuation per kg CO2 eq",
+  "columns": {"label": "Impact category", "value": "Pump electricity", "unit": "Unit"},
+  "defaults": {"stage": "Operation", "layer": "environmental", "direction": "cost", "unit_cost": 0.1, "start_year": 1, "end_year": 10, "interval": 1, "real_escalation": 0}
+}

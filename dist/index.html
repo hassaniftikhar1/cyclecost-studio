@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate discounted life cycle costs, trace inputs, and compare scenarios for a common functional unit.">
+  <meta name="color-scheme" content="light">
+  <title>CycleCost Studio — Life cycle costing</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./engine.js"></script>
+  <script defer src="./demo.js"></script>
+  <script defer src="./import.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="CycleCost Studio overview">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>CycleCost<span class="brand-studio"> Studio</span></span>
+    </a>
+    <nav class="navigation" aria-label="Workspace">
+      <a href="#overview" data-nav="overview">Overview</a>
+      <a href="#costs" data-nav="costs">Cost items <span id="nav-count" class="nav-count" aria-hidden="true"></span></a>
+      <a href="#import" data-nav="import">Import data</a>
+      <a href="#method" data-nav="method">Method &amp; checks</a>
+    </nav>
+    <a class="btn top-download" href="./assets/CycleCost.xlsx" download>Download Excel</a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Model settings">
+      <div class="side-top">
+        <h2>Study settings</h2>
+        <div class="side-state"><span class="status-pill" id="study-status">Demo</span><button type="button" class="text-btn" id="mobile-settings" aria-controls="setting-controls" aria-expanded="false">Show settings</button></div>
+      </div>
+      <div id="setting-controls">
+        <form id="settings" novalidate></form>
+        <div class="side-action">
+          <button type="button" class="btn btn-primary" id="new-study">New scenario</button>
+          <button type="button" class="btn btn-outline" id="duplicate">Duplicate scenario</button>
+          <button type="button" class="text-btn danger" id="remove-study" hidden>Remove active scenario</button>
+          <button type="button" class="text-btn" id="reset-demo">Reset demo</button>
+        </div>
+        <p class="side-foot">Calculations run in this browser.</p>
+        <p class="side-foot">Prepared for Hassan Iftikhar.</p>
+      </div>
+    </aside>
+
+    <main id="workspace" class="workspace" tabindex="-1">
+      <div id="view"></div>
+      <noscript><p class="panel">Enable JavaScript to calculate in the browser, or <a href="./assets/CycleCost.xlsx">download the Excel model</a>.</p></noscript>
+      <div id="notice" class="notice" aria-live="polite" hidden></div>
+    </main>
+  </div>
+  <dialog id="modal" class="dialog"></dialog>
+</body>
+</html>

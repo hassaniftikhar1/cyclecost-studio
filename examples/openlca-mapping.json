@@ -1,0 +1,13 @@
+{
+  "vendor": "openLCA",
+  "header_row": 1,
+  "last_row": 2,
+  "value_kind": "amount",
+  "expected_unit": "EUR",
+  "model_currency": "EUR",
+  "sign": "cost_positive",
+  "id_prefix": "OLCA-PUMP",
+  "source_note": "Synthetic example, 2026 EUR, one project-level acquisition contribution, no overlapping totals",
+  "columns": {"label": "Process", "value": "Net costs", "unit": "Unit"},
+  "defaults": {"stage": "Acquisition", "layer": "financial", "start_year": 0, "end_year": 0, "interval": 1, "real_escalation": 0}
+}
