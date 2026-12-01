@@ -38,6 +38,21 @@ The browser and Python CLI take a selected rectangular result table with one hea
 3. **Assign timing.** Use purchase dates, maintenance cycles, annual usage or end-of-life timing from case evidence. Check whether a result already represents the complete lifetime or only a unit or year. A complete-lifetime result needs a justified year-by-year split or a documented proxy date. A quantity already multiplied by lifetime activity should enter only once. Use direct contributions or mutually exclusive stage totals, and reconcile them to the vendor total where they cover the same system.
 4. **Reconcile.** Verify total accepted rows, units, signs and duplicate coverage. Compare the mapped undiscounted amount with your independent source-based calculation. If a number is already a present value, use the underlying undiscounted dated flows, or document its PV basis and represent it in year zero only if it is already discounted to the same base date.
 
+### Map tables with Python
+
+From the project directory, map either bundled example to a JSON list of costing lines.
+
+```bash
+python3 cyclecost.py map examples/openlca-costs.csv examples/openlca-mapping.json --out openlca-lines.json
+python3 cyclecost.py map examples/simapro-impacts.csv examples/simapro-mapping.json --out simapro-lines.json
+```
+
+Copy and edit the relevant mapping for your own export. For `.xlsx`, first run `python3 -m pip install -r requirements.txt` and set `sheet` to the exact worksheet name. Set `header_row` and `last_row` to select the table. For CSV, set `delimiter`, `decimal`, and the header record. CSV record numbers count parsed records, including the header and blank records. Use `skip_rows` to omit known subtotals. Save a recalculated source workbook if your XLSX contains formulas. The importer uses their saved values.
+
+Choose `amount` for figures already in the model's base-year currency. Choose `quantity` for figures that need a unit price or environmental valuation factor. Use a separate mapping when the stage, layer, unit or schedule changes. The accepted `sign` options are `unsigned`, `cost_positive` and `benefit_positive`. With `unsigned`, set the direction in `defaults`.
+
+Use `--project project.json` to add new lines to an existing project and validate the combined inputs. The bundled mapping examples overlap with lines in the pump project. Run the examples separately or use them to replace the equivalent lines. Use `python3 -m unittest discover -s tests -v` to run the verification suite.
+
 ## Demonstration and sensitivity
 
 The fictional pump supplies 100,000 m³ over 10 years. Its assumptions are 2026 EUR, a 4% real discount rate, electricity consumption of 8,000 kWh per year at a base-year EUR 0.20/kWh with 1% real tariff escalation, and EUR 450 annual service. Initial acquisition is EUR 18,000. The model charges EUR 2,400 for a year-five overhaul and EUR 900 for year-ten disposal, and credits EUR 1,500 in year-ten salvage. The environmental example uses an illustrative EUR 210 annual valuation. Benchmarks computed independently from the stated assumptions are EUR 36,886.23 financial PV, EUR 1,703.29 environmental PV, EUR 38,589.51 combined PV and EUR 4,547.74 equivalent annual financial cost. Financial PV per m³ is EUR 0.368862. These figures are demo controls.
