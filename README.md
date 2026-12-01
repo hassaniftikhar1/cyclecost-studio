@@ -1,37 +1,41 @@
 # CycleCost Studio
 
-Life cycle costing for a defined asset or product system. Prepared for Hassan Iftikhar. Use the Excel workbook, browser calculator, or Python CLI with manually entered costs or explicitly mapped result tables from openLCA and SimaPro.
+Find out what a product, machine, or project costs over its useful life. Add purchase, operation, maintenance, and disposal costs, then subtract money recovered at the end. See what future costs are worth at the start of your study.
 
-## Choose an interface
+## Start here
 
-| Interface | Use it for |
-|---|---|
-| [Excel workbook](dist/assets/CycleCost.xlsx) | Edit the example or paste approved result rows. Inspect the formula-driven annual schedule and one-way discount-rate sensitivity. |
-| Browser | Open the [private hosted calculator](https://cyclecost-studio-hassan.devotedbamboo.chatgpt.site) or `dist/index.html` from the extracted source tree. Enter costs directly or preview and map openLCA or SimaPro CSV result tables. Edit cost lines and export project JSON and cash-flow audit files. The calculator processes input in the browser. |
-| Python 3.10+ | Run reproducible calculations from JSON and map either UTF-8 CSV or a selected `.xlsx` worksheet. Install `requirements.txt` for XLSX mapping. |
+| Choose | How to start |
+| --- | --- |
+| **Excel** | [Download the workbook](https://raw.githubusercontent.com/hassaniftikhar1/cyclecost-studio/main/dist/assets/CycleCost.xlsx) and open it in Excel. The pump example is already filled in. |
+| **Browser** | [Download the project ZIP](https://github.com/hassaniftikhar1/cyclecost-studio/archive/refs/heads/main.zip), unzip it, then double-click `dist/index.html`. No installation or sign-in is needed. |
+| **Python** | Download and unzip the project, then follow [Run it with Python](#run-it-with-python). |
 
-The model subtracts benefits from costs and discounts each scheduled event to year 0. It reports private or organizational financial costs and monetized environmental externalities separately, with an optional combined selection. A physical LCIA score requires a documented valuation factor in a compatible unit, currency and price year before it can enter the externality calculation.
+### Make it your own
 
-## Run the pump example
+1. **Set up your study.** Choose the currency, the year your prices are based on, the number of years to include, and the discount rate. Set the unit of service you want to measure, such as a cubic metre of water delivered.
+2. **Enter your costs.** In Excel, edit **Assumptions** and replace the example rows on **Cost Lines**. In the browser, choose **New scenario** and add your own **Cost items**. For each item, enter the quantity, unit price, year or repeat schedule, and where the number came from.
+3. **Read the result.** Open **Summary** in Excel or **Overview** in the browser. Review the total at the start of the study, the equivalent cost per year, and the cost per unit of service. Check the annual breakdown to see when each cost occurs.
+
+## Bring in openLCA or SimaPro results
+
+1. In **openLCA**, export the calculation results to Excel. Turn on **Include Cost Calculation** when your model contains cost data and you want to export those costs.
+2. In **SimaPro**, copy the calculation results table into Excel. In SimaPro Cloud, use the results export where available.
+3. Keep the table you need, with one header row. In the browser, save that table as CSV, then choose **Import data**, select your source, and check the preview before adding the rows. In Excel, use **Import Guide** and enter the checked rows on **Cost Lines**. Python reads CSV or a selected `.xlsx` sheet.
+
+Use the same currency and price year for every cost. A result in kilograms of CO₂e needs a documented price per kilogram before it can count as money. The tool shows these environmental costs separately and lets you choose whether to include them. If you enter the individual contributions, leave out their total to avoid counting the same cost twice.
+
+## Run it with Python
+
+With Python 3.10 or later, open a terminal in the extracted folder and run this command.
 
 ```bash
 python3 cyclecost.py run examples/pump.json --out results
-python3 -m unittest discover -s tests -v
 ```
 
-The outputs in `results/` include `summary.json`, the input `project.json`, `annual.csv`, `ledger.csv` and `sensitivity.csv`. The default illustrative case has a 10-year horizon, EUR 2026 prices and a 4% real discount rate. Financial present value is €36,886.23. The separately reported externality present value is €1,703.29, giving €38,589.51 when selected. The optional sensitivity varies the selected discount rate by ±2 percentage points and financial cost magnitudes by ±20%. Benefits and externalities retain their original magnitudes.
+On Windows, use `py` in place of `python3`. Open `results/summary.json` for the totals, `annual.csv` for each year's cash flow, and `ledger.csv` to trace each cost. See [Python import instructions](METHODS.md#map-tables-with-python) for CSV and Excel imports.
 
-## Map a result table
+## Check the example
 
-```bash
-python3 cyclecost.py map examples/openlca-costs.csv examples/openlca-mapping.json --out openlca-lines.json
-python3 cyclecost.py map examples/simapro-impacts.csv examples/simapro-mapping.json --out simapro-lines.json
-```
+The 10-year pump example should show **€36,886.23** in financial life cycle cost. Including the illustrative environmental costs brings it to **€38,589.51**. All example prices are illustrative. [Read the calculation methods and sources](METHODS.md).
 
-The sample result tables are synthetic. Replace them with a homogeneous exported selection and edit the mapping. For `.xlsx`, set `sheet` to the exact tab name and use `header_row` and `last_row` to select the rectangular table. For CSV, set `delimiter`, `decimal`, and the header record. CSV record numbering counts parsed records, including the header and blank records. `skip_rows` can explicitly omit known subtotals. Mapping consumes cached XLSX calculation values. Recalculate and save a formula-based source workbook before import.
-
-An `amount` must already be in the model's base-year currency and uses a unit price of one. A `quantity` is priced using a documented unit price or environmental valuation factor. A mapping applies one stage, one layer, one unit and one schedule to its selected records. Use a separate mapping for each differing set of assumptions. `sign` accepts `unsigned`, `cost_positive` or `benefit_positive`. For `unsigned`, declare the direction in `defaults`. The workbook and web mapper have their own intake controls.
-
-Use the optional `--project project.json` to append to an existing project and validate its combined inputs. Use only complementary lines. The example mappings overlap with entries in the pump example and should be used separately or as replacements. Currency conversion, price-year conversion, allocation, timing, matched functional units and aggregate-to-detail overlap are analyst decisions. Whole-life or already-discounted totals require a documented timing treatment before entering a schedule.
-
-See [Methods and sources](METHODS.md) for the calculation equations, assumptions register, validation examples, and openLCA and SimaPro export guidance.
+Prepared for **Hassan Iftikhar**.
